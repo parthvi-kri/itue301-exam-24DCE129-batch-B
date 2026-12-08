@@ -4,6 +4,7 @@ import authorize from '../middleware/authorize.js';
 import validateAppointment from '../middleware/validateAppointment.js';
 import Appointment from '../models/Appointment.js';
 import Doctor from '../models/Doctor.js';
+import appointmentEvents from '../events/appointmentEvents.js';
 
 const router = Router();
 const FLOW = ['booked', 'checked-in', 'in-consultation', 'completed'];
@@ -29,6 +30,14 @@ router.post('/', authGuard, authorize('patient'), validateAppointment, async (re
     appointmentNo, patientId: req.user.id, doctorId, date, timeSlot, visitType, fee,
   });
   await send(res, appointment, 201);
+
+  // emit() does not wait for the async listener, so the response is not delayed
+  appointmentEvents.emit('appointment-booked', {
+    appointmentNo,
+    doctorName: doctor.name,
+    date: req.body.date,
+    timeSlot,
+  });
 });
 
 router.get('/my', authGuard, authorize('patient'), async (req, res) => {

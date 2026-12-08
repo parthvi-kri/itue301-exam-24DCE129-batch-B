@@ -8,6 +8,7 @@ import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './routes/auth.js';
 import doctorRoutes from './routes/doctors.js';
 import appointmentRoutes from './routes/appointments.js';
+import './listeners/reminderListener.js'; // registers the listener once
 
 if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
   console.error('JWT_SECRET or MONGO_URI is missing in backend/.env');
@@ -18,7 +19,7 @@ const app = express();
 
 // Order matters: logger first, 404 and error handler last
 app.use(requestLogger);
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 
 app.use('/api/v1/auth', authRoutes);

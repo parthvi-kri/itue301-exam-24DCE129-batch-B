@@ -35,3 +35,20 @@ It is not Level 3 because responses contain no hypermedia links (HATEOAS).
 - [x] Task 2: API consumption, filters, lazy loading
 - [x] Task 3: REST API, middleware, JWT
 - [x] Task 4: Mongoose schemas, indexes, business rules
+- [x] Task 5: caching, events, scaling analysis
+
+## Cache timings: GET /api/v1/doctors (Postman)
+| Request | MISS (ms) | HIT (ms) |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| Average | | |
+
+Interpretation:
+
+## Scaling to 3 instances behind a load balancer
+- **node-cache:** each instance has its own copy, so a doctor update clears only one and the others can serve old data for up to 60 s. Use a shared cache such as Redis.
+- **EventEmitter:** an event stays inside the instance that emitted it and is lost if that instance crashes. Use a message broker such as RabbitMQ.
+- **Slot clash:** two instances can both run findOne, see a free slot and save it twice. Add a database-enforced unique index on doctorId, date and timeSlot for non-cancelled appointments, and return 409 on the duplicate.
+- **Stateless design:** instances should keep no shared state in their own memory; JWT login already allows any instance to serve any request.
