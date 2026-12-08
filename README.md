@@ -10,7 +10,10 @@
     npm install
     npm run dev                  # http://localhost:5173
 
-## Demo logins (data is in memory until Task 4)
+## Database
+Set MONGO_URI in backend/.env, then run `npm run seed` in backend once.
+
+## Demo logins
 - patient@medislot.com / 123456
 - doctor@medislot.com / 123456
 
@@ -31,3 +34,4 @@ It is not Level 3 because responses contain no hypermedia links (HATEOAS).
 - [x] Task 1: components, routing, auth context, derived fee
 - [x] Task 2: API consumption, filters, lazy loading
 - [x] Task 3: REST API, middleware, JWT
+- [x] Task 4: Mongoose schemas, indexes, business rules
