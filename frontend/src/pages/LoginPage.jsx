@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../api';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,17 +14,11 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
     try {
-      const res = await fetch('/api/v1/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) return setError(data.message);
+      const data = await api('/auth/login', { method: 'POST', body: { email, password } });
       login(data.user, data.token);
       navigate(data.user.role === 'doctor' ? '/doctor' : '/book');
-    } catch {
-      setError('Cannot reach the server');
+    } catch (err) {
+      setError(err.status ? err.message : 'Cannot reach the server');
     }
   };
 

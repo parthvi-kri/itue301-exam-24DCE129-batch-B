@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { api } from '../api';
 
 const SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30'];
 
@@ -10,14 +13,12 @@ export default function BookAppointmentPage() {
   const [visitType, setVisitType] = useState('in-person');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    fetch('/api/v1/doctors')
-      .then((res) => {
-        if (!res.ok) throw new Error();
-        return res.json();
-      })
-      .then(setDoctors)
+    api('/doctors')
+      .then((res) => setDoctors(res.data))
       .catch(() => setError('Could not load doctors'));
   }, []);
 
@@ -27,15 +28,29 @@ export default function BookAppointmentPage() {
     ? Math.round(doctor.consultationFee * (visitType === 'video' ? 0.8 : 1))
     : 0;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage('Form is valid. Saving to the API is added in Task 2.');
+    setError('');
+    setMessage('');
+    try {
+      const res = await api('/appointments', {
+        method: 'POST',
+        token,
+        body: { doctorId, date, timeSlot, visitType },
+      });
+      setMessage(`Booked! Your appointment number is ${res.data.appointmentNo}`);
+    } catch (err) {
+      if (err.status === 401) {
+        logout();
+        return navigate('/');
+      }
+      setError(err.message);
+    }
   };
 
   return (
     <form className="panel" onSubmit={handleSubmit}>
       <h1>Book an appointment</h1>
-      {error && <p className="error">{error}</p>}
       <label>Doctor
         <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} required>
           <option value="">Select a doctor</option>
@@ -64,7 +79,8 @@ export default function BookAppointmentPage() {
       </label>
       <div className="fee">Payable fee: ₹{fee}</div>
       <button className="btn">Book appointment</button>
-      {message && <p className="muted">{message}</p>}
+      {message && <p className="success">{message}</p>}
+      {error && <p className="error">{error}</p>}
     </form>
   );
 }

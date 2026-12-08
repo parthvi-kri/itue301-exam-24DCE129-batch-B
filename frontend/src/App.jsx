@@ -14,7 +14,7 @@ export default function App() {
     <>
       <NavBar />
       <main className="container">
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<p>Loading doctor tools…</p>}>
           <Routes>
             <Route path="/" element={<LoginPage />} />
             <Route path="/book" element={<ProtectedRoute><BookAppointmentPage /></ProtectedRoute>} />
