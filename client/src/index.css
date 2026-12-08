@@ -1,0 +1,25 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+h1 { font-size: 1.6rem; margin-bottom: .5rem; }
+.navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 24px; background: #fff; box-shadow: 0 1px 4px #0001; }
+.brand { font-weight: 800; font-size: 1.2rem; color: #0d9488; text-decoration: none; }
+.links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.links a { color: #334155; text-decoration: none; font-weight: 500; }
+.links a:hover { color: #0d9488; }
+.container { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+.panel { max-width: 440px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px #0f172a14; display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; }
+input:focus, select:focus { outline: 2px solid #0d9488; border-color: transparent; }
+.btn { padding: 10px 16px; border: 0; border-radius: 8px; background: #0d9488; color: #fff; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: #e2e8f0; color: #0f172a; }
+.btn.danger { background: #fee2e2; color: #b91c1c; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 4px 14px #0f172a12; display: grid; gap: 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.pill { color: #fff; padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600; }
+.tag { background: #ede9fe; color: #6d28d9; padding: 3px 8px; border-radius: 6px; font-size: .75rem; font-weight: 700; }
+.fee { background: #ccfbf1; color: #115e59; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 1.1rem; }
+.muted { color: #64748b; }
+.error { color: #b91c1c; }
